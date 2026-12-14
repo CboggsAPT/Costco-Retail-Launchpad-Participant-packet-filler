@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>AT&amp;T Retail Launchpad Packet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -71,12 +71,14 @@ button{font:inherit;cursor:pointer}
 
 <style>
 .scrim{position:fixed;inset:0;background:rgba(5,15,30,.45);z-index:30;opacity:0;pointer-events:none;transition:opacity .18s}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--bar);border-radius:18px 18px 0 0;padding:18px max(4vw,16px) calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .2s ease;max-width:720px;margin:0 auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--bar);border-radius:18px 18px 0 0;padding:18px max(4vw,16px) calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .2s ease;max-width:720px;margin:0 auto;overflow-y:auto;overscroll-behavior:contain}
+.sheet.kb{border-radius:14px 14px 0 0;padding-bottom:12px;transition:none}
+.sheet.kb .q{display:none}
 .open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:none}
 .sheet .q{font-size:15px;margin:0 0 4px;opacity:.75}
 .sheet .p{font-size:17px;font-weight:600;margin:0 0 12px;line-height:1.35}
 .sheet input,.sheet textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:light-dark(#fff,#0d1520);color:var(--ink)}
-.sheet textarea{min-height:40vh;resize:vertical}
+.sheet textarea{min-height:120px;height:30vh;resize:none}
 .sheet input:focus,.sheet textarea:focus{outline:none;border-color:var(--accent)}
 .yn2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .yn2 button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:18px;font-weight:700}
@@ -606,11 +608,28 @@ function openSheet(i){
   }
   $('back').disabled=i===0;$('back').style.visibility=i===0?'hidden':'visible';
   $('next').textContent=i===F.length-1?'Done':'Next';
-  ui.classList.add('open');
-  const inp=$('inp');if(inp)setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){inp.focus()}},60);
+  ui.classList.add('open');fit();
+  const inp=$('inp');if(inp)setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){inp.focus()}},60);[150,350,600].forEach(t=>setTimeout(fit,t));
   const target=(f.els&&f.els[0]);if(target)target.scrollIntoView({block:'center',behavior:'smooth'});
 }
-function closeSheet(){ui.classList.remove('open');if(document.activeElement)document.activeElement.blur();cur=-1}
+
+// keep the typing sheet just above the on-screen keyboard (iOS overlays the page instead of resizing it)
+const sheetEl=$('sheet'),VV=window.visualViewport;
+function fit(){
+  if(!VV||cur<0)return;
+  const h=VV.height,top=VV.offsetTop;
+  const kb=(window.innerHeight-h)>120||top>0;
+  sheetEl.classList.toggle('kb',kb);
+  const ta=sheetEl.querySelector('textarea');
+  if(ta)ta.style.height=kb?Math.max(90,Math.min(220,h*0.32))+'px':'';
+  sheetEl.style.maxHeight=(h-8)+'px';
+  const sh=Math.min(sheetEl.scrollHeight,h-8);
+  sheetEl.style.top=(top+h-sh)+'px';sheetEl.style.bottom='auto';
+}
+function unfit(){sheetEl.classList.remove('kb');sheetEl.style.top='';sheetEl.style.bottom='';sheetEl.style.maxHeight=''}
+if(VV){VV.addEventListener('resize',fit);VV.addEventListener('scroll',fit)}
+window.addEventListener('resize',fit);
+function closeSheet(){ui.classList.remove('open');unfit();if(document.activeElement)document.activeElement.blur();cur=-1}
 function go(d){const n=cur+d;if(n<0)return;if(n>=F.length){closeSheet();return}openSheet(n)}
 $('next').onclick=()=>go(1);$('back').onclick=()=>go(-1);$('scrim').onclick=closeSheet;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur>=0)closeSheet()});
