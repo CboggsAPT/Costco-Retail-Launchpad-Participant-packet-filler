@@ -548,7 +548,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 const KEY='launchpad-packet-v1';
 // ---- welcome / sign-in ----
 // Paste the Google Apps Script web app URL (ends in /exec) between the quotes.
-const SIGNIN_URL='';
+const SIGNIN_URL='https://script.google.com/macros/s/AKfycbzA7xFnOQKkJZ1-hGQlnpdvOy6B2GPS3isLNJY1IFzaFkp64zawkG_hqL3cwdbP5YWz/exec';
 const WKEY='launchpad-packet-signin-v1';
 const wEl=document.getElementById('welcome'),wForm=document.getElementById('wform'),wFirst=document.getElementById('wfirst'),wLast=document.getElementById('wlast'),wErr=document.getElementById('werr'),whoEl=document.getElementById('who');
 let who=null;try{who=JSON.parse(localStorage.getItem(WKEY)||'null')}catch(e){who=null}
