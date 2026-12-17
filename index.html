@@ -29,7 +29,7 @@ button{font:inherit;cursor:pointer}
 .prog{font-size:13px;white-space:nowrap;opacity:.8}
 .pill{background:var(--btn);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:44px;font-weight:600;white-space:nowrap}
 :root[data-theme=dark] .pill,.pill:focus-visible{outline-offset:2px}
-@media(max-width:520px){.prog{display:none}}
+@media(max-width:520px){.prog{display:none}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'t b' 'w b';column-gap:10px;row-gap:1px;padding:8px 14px}.bar h1{grid-area:t;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar h1 small{display:none}.bar .who{grid-area:w;font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis}.bar .who button{font-size:12px;padding:4px 0 4px 6px;margin:-4px 0}.bar .pill{grid-area:b;align-self:center;min-height:40px;padding:0 14px;font-size:14px}}
 </style>
 <style>
 .wel{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:24px max(5vw,16px)}
@@ -87,7 +87,7 @@ button{font:inherit;cursor:pointer}
 .notes.empty{background:rgba(0,159,219,.08)}
 .notes:focus-visible{outline:2px solid var(--accent)}
 </style>
-<div class="intro"><p>Fill this out as we go. Your answers stay saved on this phone or computer, so you can come back to it after training. When you're done, tap <b>Save / Print</b> to get a PDF copy.</p></div>
+<div class="intro"><p>Tap any blank to fill it in as we go. Your answers stay saved on this phone or computer, so you can come back to it after training. When you're done, tap <b>Save / Print</b> to get a PDF copy.</p></div>
 <main class="pages" id="pages"></main>
 
 <style>
